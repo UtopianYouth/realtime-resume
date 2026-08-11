@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+
+# Temp
+*.tmp
+*.bak
+
+# Generated
+generated-images/
+
+# Playwright debug artifacts
+snap1.yaml
+debug-*.png
+
+# Playwright CLI cache
+.playwright-cli/

@@ -1,0 +1,68 @@
+/* ==================== Resume Base CSS ==================== */
+/* Injected into preview iframe. Shared across all templates. */
+.rv{box-sizing:border-box;background:#fff!important;color:#222;margin:0;
+  font-family:-apple-system,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;
+  font-size:13.5px;line-height:1.65}
+.rv *{box-sizing:border-box}
+
+/* Photo */
+.r-photo{background-size:cover;background-position:center;background-repeat:no-repeat;
+  border-radius:7px;background-color:#e8ede9;display:block;
+  box-shadow:inset 0 2px 6px rgba(20,30,25,.18)}
+.r-photo-empty{background:repeating-linear-gradient(45deg,#eef1f0,#eef1f0 8px,#e4e9e7 8px,#e4e9e7 16px)}
+
+/* Common elements */
+.r-name{font-size:30px;font-weight:700;color:#1a1a1a;letter-spacing:1px}
+.r-title{font-size:14px;color:var(--primary);font-weight:600;margin-top:2px}
+.r-contact{margin-top:8px;font-size:12.5px;color:#666}
+.r-contact .ci{display:inline-flex;align-items:center;gap:3px}
+.r-contact .ci svg{width:13px;height:13px;opacity:.7}
+.r-section{margin-top:14px}
+.r-tag{display:inline-block;background:var(--primary);color:#fff;font-size:13px;font-weight:600;
+  padding:3px 14px;border-radius:4px;margin-bottom:10px;letter-spacing:1px}
+.r-entry{margin-bottom:10px}
+.r-entry-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.r-entry-title{font-weight:600;color:#222;font-size:14px}
+.r-entry-time{margin-left:auto;color:#8a8a8a;font-size:12.5px;white-space:nowrap}
+
+/* Markdown body rendered content */
+.r-md{margin-top:3px;font-size:13px;color:#333}
+.r-md p{margin:2px 0}
+.r-md ul,.r-md ol{margin:3px 0;padding-left:1.3em}
+.r-md li{margin:1px 0}
+.r-md h1,.r-md h2,.r-md h3,.r-md h4,.r-md h5,.r-md h6{margin:.4em 0 .2em}
+.r-md h1{font-size:1.4em}.r-md h2{font-size:1.25em}.r-md h3{font-size:1.1em}
+.r-md code{background:rgba(27,31,35,.07);border-radius:3px;padding:.15em .35em;
+  font-family:ui-monospace,'SF Mono',monospace;font-size:.9em}
+.r-md pre{background:#f6f8fa;padding:10px 12px;border-radius:6px;overflow:auto;margin:6px 0}
+.r-md pre code{background:none;padding:0}
+.r-md blockquote{color:#6a737d;border-left:.25em solid #dfe2e5;padding:0 1em;margin:.6em 0}
+.r-md a{color:var(--primary);text-decoration:none}
+.r-md a:hover{text-decoration:underline}
+.r-md table{border-collapse:collapse;width:100%;margin:6px 0;font-size:12.5px}
+.r-md th,.r-md td{border:1px solid #d0d7de;padding:4px 8px;text-align:left}
+.r-md th{background:#f6f8fa;font-weight:600}
+.r-md hr{border:none;border-top:1px solid #eaecef;margin:8px 0}
+.r-md img{max-width:100%;height:auto;border-radius:4px}
+
+/* ===== A4 Multi-page Layout ===== */
+.a4-spread{display:flex;flex-direction:column;align-items:center;padding:24px 0}
+.a4-page{width:100%;position:relative;overflow:hidden;
+  box-shadow:0 2px 14px rgba(0,0,0,.10);border-radius:2px;margin-bottom:36px}
+.a4-content{width:100%;height:100%}
+.a4-content>.rv{width:100%;height:100%}
+.a4-page-num{position:absolute;right:10px;bottom:10px;color:#bbb;font-size:11px;
+  font-family:sans-serif;pointer-events:none}
+
+/* ===== Print / PDF Export ===== */
+@media print{
+  html,body{width:auto;margin:0;padding:0;background:#fff}
+  @page{size:A4;margin:12mm}
+  .a4-spread{padding:0}
+  .a4-page{box-shadow:none!important;border-radius:0!important;margin:0;page-break-after:always;break-after:page}
+  .a4-page:last-child{page-break-after:auto;break-after:auto}
+  .a4-page-num{display:none}
+  .rv{box-shadow:none!important;margin:0!important;border-radius:0!important}
+  .r-tag,.r-side,.r-header{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .r-md pre,.r-md code,.r-md th{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}

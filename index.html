@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>简历编辑器 · Markdown Resume</title>
+<link rel="stylesheet" href="./styles/app.css">
+<script type="importmap">
+{
+  "imports": {
+    "codemirror": "https://esm.sh/codemirror@6.0.1?target=es2022",
+    "@codemirror/lang-markdown": "https://esm.sh/@codemirror/lang-markdown@6.3.1?target=es2022",
+    "@codemirror/language-data": "https://esm.sh/@codemirror/language-data@6.5.1?target=es2022",
+    "marked": "./vendor/marked.js",
+    "dompurify": "./vendor/dompurify.js"
+  }
+}
+</script>
+</head>
+<body>
+
+<!-- ===== Top Toolbar ===== -->
+<div class="topbar">
+  <div class="brand"><span class="dot"></span>简历编辑器</div>
+  <button class="tb-btn" id="tplBtn"><span class="ic-svg" data-icon="layout"></span>模板</button>
+  <button class="tb-btn" id="colorBtn"><span class="ic-svg" data-icon="palette"></span>配色</button>
+  <button class="tb-btn" id="typoBtn"><span class="ic-svg" data-icon="pencil"></span>排版</button>
+  <button class="tb-btn" id="iconGuideBtn"><span class="ic-svg" data-icon="star"></span>图标</button>
+  <div class="tb-spacer"></div>
+  <span class="hint">所见即所得 · 导出为矢量 PDF</span>
+  <button class="tb-btn" id="loadBtn"><span class="ic-svg" data-icon="folder"></span>加载</button>
+  <button class="tb-btn primary" id="saveBtn"><span class="ic-svg" data-icon="download"></span>保存网页</button>
+  <button class="tb-btn danger" id="pdfBtn"><span class="ic-svg" data-icon="download"></span>导出PDF</button>
+  <input type="file" id="loadFile" class="hidden-file" accept=".html,.htm">
+</div>
+
+<!-- ===== Split View ===== -->
+<div class="work" id="work">
+  <div class="left" id="leftPane">
+    <div class="editor-wrap">
+      <div class="editor-tabs">
+        <button class="etab active" data-tab="md">Markdown</button>
+        <button class="etab" data-tab="info">个人信息</button>
+      </div>
+      <div class="editor-panel active" id="panel-md">
+        <div id="cmHost"></div>
+      </div>
+      <div class="editor-panel" id="panel-info">
+        <div class="info-form" id="infoForm"></div>
+      </div>
+    </div>
+  </div>
+  <div class="splitter" id="splitter"></div>
+  <div class="right" id="rightPane">
+    <iframe id="pv" title="简历预览"></iframe>
+  </div>
+</div>
+
+<!-- ===== Template Picker Modal ===== -->
+<div class="modal-mask" id="tplModal">
+  <div class="modal">
+    <div class="modal-h">选择模板<span class="x" data-close="tplModal">&times;</span></div>
+    <div class="modal-b">
+      <div class="tpl-grid" id="tplGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Color Scheme Modal ===== -->
+<div class="modal-mask" id="colorModal">
+  <div class="modal">
+    <div class="modal-h">配色方案<span class="x" data-close="colorModal">&times;</span></div>
+    <div class="modal-b">
+      <div id="colorGrid"></div>
+      <div class="divider"></div>
+      <div class="bg-section">
+        <div class="bg-section-title">背景色搭配</div>
+        <div class="bg-tip" id="bgTip"></div>
+        <div class="bg-options" id="bgOptions"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Typography Modal ===== -->
+<div class="modal-mask" id="typoModal">
+  <div class="modal">
+    <div class="modal-h">排版设置<span class="x" data-close="typoModal">&times;</span></div>
+    <div class="modal-b">
+      <div class="typo-row">
+        <label>字体家族</label>
+        <select class="inp" id="typoFont"></select>
+      </div>
+      <div class="typo-row">
+        <label>正文字号</label>
+        <select class="inp" id="typoFontSize">
+          <option value="12">12px</option>
+          <option value="13">13px</option>
+          <option value="14">14px</option>
+          <option value="15">15px</option>
+          <option value="16">16px</option>
+          <option value="17">17px</option>
+          <option value="18">18px</option>
+        </select>
+      </div>
+      <div class="typo-row">
+        <label>行间距</label>
+        <select class="inp" id="typoLineHeight">
+          <option value="1.4">1.4</option>
+          <option value="1.5">1.5</option>
+          <option value="1.6">1.6</option>
+          <option value="1.7">1.7</option>
+          <option value="1.8">1.8</option>
+          <option value="1.9">1.9</option>
+          <option value="2.0">2.0</option>
+          <option value="2.1">2.1</option>
+          <option value="2.2">2.2</option>
+        </select>
+      </div>
+      <div class="typo-row">
+        <label>字间距</label>
+        <select class="inp" id="typoLetterSpacing">
+          <option value="0">0px</option>
+          <option value="0.2">0.2px</option>
+          <option value="0.3">0.3px</option>
+          <option value="0.5">0.5px</option>
+          <option value="0.8">0.8px</option>
+          <option value="1.0">1.0px</option>
+        </select>
+      </div>
+      <div class="typo-row">
+        <label>段间距</label>
+        <select class="inp" id="typoPSpacing">
+          <option value="0">0px</option>
+          <option value="4">4px</option>
+          <option value="8">8px</option>
+          <option value="12">12px</option>
+          <option value="16">16px</option>
+        </select>
+      </div>
+      <div class="typo-row">
+        <label>内容边距</label>
+        <select class="inp" id="typoContentPadding">
+          <option value="12">12px</option>
+          <option value="16">16px</option>
+          <option value="20">20px</option>
+          <option value="24">24px</option>
+          <option value="28">28px</option>
+          <option value="32">32px</option>
+          <option value="36">36px</option>
+          <option value="40">40px</option>
+        </select>
+      </div>
+      <div class="typo-row">
+        <label>对齐方式</label>
+        <select class="inp" id="typoAlign">
+          <option value="justify">两端对齐</option>
+          <option value="left">左对齐</option>
+        </select>
+      </div>
+      <div class="divider"></div>
+      <div class="typo-actions">
+        <button class="mini-btn" id="typoReset">恢复默认</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Icon Guide Modal ===== -->
+<div class="modal-mask" id="iconGuideModal">
+  <div class="modal">
+    <div class="modal-h">二级标题图标对照表<span class="x" data-close="iconGuideModal">&times;</span></div>
+    <div class="modal-b">
+      <p class="folder-tip">根据二级标题内容自动匹配图标，输入以下关键词即可触发。</p>
+      <div id="iconGuideList"></div>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
